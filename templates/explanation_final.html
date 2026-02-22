@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Result - Trustlens</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .popup-container {
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 0 50px rgba(6, 182, 212, 0.3), 0 0 100px rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            animation: slideUp 0.4s ease;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .popup-header {
+            background: linear-gradient(90deg, #06b6d4, #0891b2);
+            padding: 25px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+
+        .popup-header.scam {
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+        }
+
+        .popup-header.safe {
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+        }
+
+        .popup-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            font-size: 28px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .popup-header .confidence {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .popup-body {
+            padding: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-box {
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .info-box.danger {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .info-box.warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .info-box.safe {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+
+        .info-box label {
+            display: block;
+            font-size: 12px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .info-box .value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .info-box.danger .value {
+            color: #ef4444;
+        }
+
+        .info-box.warning .value {
+            color: #f59e0b;
+        }
+
+        .info-box.safe .value {
+            color: #22c55e;
+        }
+
+        .reason-section {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1));
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .reason-section h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ef4444;
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reason-section p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .language-section {
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #06b6d4;
+        }
+
+        .language-label {
+            display: inline-block;
+            background: #06b6d4;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .language-section.hi .language-label {
+            background: #f59e0b;
+        }
+
+        .language-section h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .language-section p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .reasons-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .reasons-list li {
+            color: #cbd5e1;
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .reasons-list li::before {
+            content: '\f058';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: #06b6d4;
+        }
+
+        .language-section.hi .reasons-list li::before {
+            color: #f59e0b;
+        }
+
+        .advice-box {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(6, 182, 212, 0.1));
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .advice-box h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: #06b6d4;
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .advice-box p {
+            color: #e2e8f0;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .real-url-box {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.1));
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .real-url-box h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: #22c55e;
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .real-url-box p {
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        .real-url-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .real-url-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+        }
+
+        .popup-footer {
+            padding: 20px 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            border-radius: 25px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #94a3b8;
+            border: 1px solid #475569;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-container" id="popupContainer">
+            <div class="popup-header" id="popupHeader">
+                <h1 id="resultTitle">Analyzing...</h1>
+                <p class="confidence" id="confidenceText">Confidence: 0%</p>
+            </div>
+
+            <div class="popup-body">
+                <div class="info-grid" id="infoGrid">
+                    <div class="info-box" id="riskLevelBox"><label>Risk Level</label><span class="value"
+                            id="riskLevel">-</span></div>
+                    <div class="info-box" id="attackTypeBox"><label>Attack Type</label><span class="value"
+                            id="attackType">-</span></div>
+                    <div class="info-box" id="actionTakenBox"><label>Action Taken</label><span class="value"
+                            id="actionTaken">-</span></div>
+                </div>
+
+                <div class="reason-section" id="reasonSection">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Why is this Dangerous?</h4>
+                    <p id="whyDangerous"></p>
+                </div>
+
+                <div class="language-section">
+                    <span class="language-label">English</span>
+                    <h3 id="enTitle">Analysis Result</h3>
+                    <ul class="reasons-list" id="enReasons"></ul>
+                </div>
+
+                <div class="language-section hi">
+                    <span class="language-label">हिंदी (Hindi)</span>
+                    <h3 id="hiTitle">विश्लेषण परिणाम</h3>
+                    <ul class="reasons-list" id="hiReasons"></ul>
+                </div>
+
+                <div class="advice-box">
+                    <h4><i class="fas fa-lightbulb"></i> Safety Advice</h4>
+                    <p id="adviceText">Please wait while we analyze your content...</p>
+                </div>
+
+                <div class="real-url-box" id="realUrlBox" style="display: none;">
+                    <h4><i class="fas fa-link"></i> Visit the Official Website Instead</h4>
+                    <p id="realUrlText">If you want to visit the official website, here is the correct link:</p>
+                    <button id="realUrlBtn" class="real-url-link">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span id="realUrlName">Visit Official Website</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="popup-footer">
+                <a href="/detect" class="btn btn-primary">Try Again</a>
+                <a href="/" class="btn btn-secondary">Go Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const resultData = sessionStorage.getItem('detectionResult');
+            if (resultData) {
+                const data = JSON.parse(resultData);
+                displayResult(data);
+                sessionStorage.removeItem('detectionResult');
+            } else {
+                window.location.href = '/detect';
+            }
+        });
+
+        function displayResult(data) {
+            const popupHeader = document.getElementById('popupHeader');
+            const resultTitle = document.getElementById('resultTitle');
+            const confidenceText = document.getElementById('confidenceText');
+
+            if (data.is_scam) {
+                popupHeader.classList.add('scam');
+            } else {
+                popupHeader.classList.add('safe');
+            }
+
+            const explanations = data.explanations;
+            if (explanations && explanations.en) {
+                resultTitle.textContent = explanations.en.title || (data.is_scam ? 'SCAM DETECTED' : 'SAFE');
+            } else {
+                resultTitle.textContent = data.is_scam ? 'SCAM DETECTED' : 'SAFE';
+            }
+            confidenceText.textContent = 'Confidence: ' + Math.round(data.confidence * 100) + '%';
+
+            // Risk Level
+            const riskLevel = data.risk_level || (data.is_scam ? 'Suspicious' : 'Safe');
+            document.getElementById('riskLevel').textContent = riskLevel;
+            const riskLevelBox = document.getElementById('riskLevelBox');
+            riskLevelBox.classList.remove('danger', 'warning', 'safe');
+            if (riskLevel === 'Malicious') riskLevelBox.classList.add('danger');
+            else if (riskLevel === 'Suspicious') riskLevelBox.classList.add('warning');
+            else riskLevelBox.classList.add('safe');
+
+            // Attack Type
+            const attackType = data.attack_type || 'Unknown';
+            document.getElementById('attackType').textContent = attackType;
+            const attackTypeBox = document.getElementById('attackTypeBox');
+            attackTypeBox.classList.remove('danger', 'warning', 'safe');
+            if (attackType !== 'Unknown' && attackType !== '-') attackTypeBox.classList.add('danger');
+            else attackTypeBox.classList.add('warning');
+
+            // Action Taken
+            const actionTaken = data.action_taken || (data.is_scam ? 'Warning issued' : 'Allowed');
+            document.getElementById('actionTaken').textContent = actionTaken;
+            const actionTakenBox = document.getElementById('actionTakenBox');
+            actionTakenBox.classList.remove('danger', 'warning', 'safe');
+            if (actionTaken.includes('Blocked')) actionTakenBox.classList.add('danger');
+            else if (actionTaken.includes('Warning')) actionTakenBox.classList.add('warning');
+            else actionTakenBox.classList.add('safe');
+
+            // Why Dangerous
+            let whyDangerous = '';
+            if (data.is_scam) {
+                if (explanations && explanations.en && explanations.en.reasons) {
+                    whyDangerous = explanations.en.reasons.join('. ') || '';
+                }
+                if (data.details) {
+                    const homograph = data.details.homograph_check;
+                    if (homograph && homograph.findings && homograph.findings.length > 0) {
+                        whyDangerous += (whyDangerous ? '. ' : '') + homograph.findings.join('. ');
+                    }
+                }
+            }
+            document.getElementById('whyDangerous').textContent = whyDangerous || 'This URL has been identified as potentially dangerous.';
+
+            // English reasons
+            const enReasonsList = document.getElementById('enReasons');
+            enReasonsList.innerHTML = '';
+            if (explanations && explanations.en && explanations.en.reasons && explanations.en.reasons.length > 0) {
+                explanations.en.reasons.forEach(reason => {
+                    const li = document.createElement('li');
+                    li.textContent = reason;
+                    enReasonsList.appendChild(li);
+                });
+            } else {
+                enReasonsList.innerHTML = '<li>Analysis complete</li>';
+            }
+
+            // Hindi reasons
+            const hiReasonsList = document.getElementById('hiReasons');
+            hiReasonsList.innerHTML = '';
+            if (explanations && explanations.hi && explanations.hi.reasons && explanations.hi.reasons.length > 0) {
+                explanations.hi.reasons.forEach(reason => {
+                    const li = document.createElement('li');
+                    li.textContent = reason;
+                    hiReasonsList.appendChild(li);
+                });
+            } else {
+                hiReasonsList.innerHTML = '<li>विश्लेषण पूर्ण</li>';
+            }
+
+            // Advice
+            if (explanations && explanations.en && explanations.en.advice) {
+                document.getElementById('adviceText').textContent = explanations.en.advice;
+            }
+
+            // Real URL - FIXED VERSION
+            console.log('real_url data:', data.real_url);
+            if (data.real_url) {
+                const realUrlBox = document.getElementById('realUrlBox');
+                const realUrlBtn = document.getElementById('realUrlBtn');
+                const realUrlName = document.getElementById('realUrlName');
+
+                let finalUrl = '';
+                let brandName = '';
+
+                // Handle both object format and direct URL string
+                if (typeof data.real_url === 'object') {
+                    finalUrl = data.real_url.url || '';
+                    brandName = data.real_url.name || '';
+                } else {
+                    finalUrl = data.real_url;
+                }
+
+                // Ensure URL has proper protocol
+                if (finalUrl && !finalUrl.startsWith('http://') && !finalUrl.startsWith('https://')) {
+                    finalUrl = 'https://' + finalUrl;
+                }
+
+                console.log('Final URL to open:', finalUrl);
+
+                if (finalUrl) {
+                    realUrlName.textContent = brandName || 'Visit Official Website - ' + finalUrl;
+
+                    if (brandName) {
+                        document.getElementById('realUrlText').textContent = 'The real ' + brandName + ' website is:';
+                    }
+
+                    // Use button click to open URL
+                    realUrlBtn.onclick = function () {
+                        window.open(finalUrl, '_blank');
+                    };
+
+                    realUrlBox.style.display = 'block';
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberSecure - Protect Your Systems</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Floating Background Elements -->
+  <div class="floating-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+    <div class="shape shape-5"></div>
+  </div>
+
+  <!-- Light Particles -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar">
+    <div class="nav-container">
+
+      <div class="logo">
+        <i class="fas fa-shield-halved"></i>
+        <span>Trustlens</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+        <li><a href="{{ url_for('detect') }}">Detect</a></li>
+        <li><a href="{{ url_for('analyze') }}">Analyze</a></li>
+        <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li class="nav-dropdown">
+          <a href="#" class="nav-dropbtn"><i class="fas fa-user-circle"></i> Account</a>
+          <div class="nav-dropdown-content">
+            <a href="{{ url_for('register') }}"><i class="fas fa-user-plus"></i> Register</a>
+            <a href="{{ url_for('login') }}"><i class="fas fa-sign-in-alt"></i> Login</a>
+          </div>
+        </li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <!-- Left Side Content -->
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="highlight">Protect</span> Your Systems
+        </h1>
+        <p class="hero-description">
+          Advanced cybersecurity solutions powered by cutting-edge AI technology.
+          Detect scams, block threats, and secure your digital assets with our
+          comprehensive protection suite. Your safety is our priority.
+        </p>
+        <a href="{{ url_for('detect') }}" class="btn-get-started">
+          <span>Get Started</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Right Side 3D Illustrations -->
+      <div class="hero-graphics">
+        <div class="illustration-container">
+          <!-- Main Shield/Lock -->
+          <div class="lock-3d">
+            <div class="lock-body">
+              <div class="lock-shackle"></div>
+              <div class="lock-keypad">
+                <div class="key-dot"></div>
+                <div class="key-dot"></div>
+                <div class="key-dot"></div>
+                <div class="key-dot"></div>
+                <div class="key-dot"></div>
+                <div class="key-dot"></div>
+                <div class="key-dot"></div>
+                <div class="key-dot"></div>
+                <div class="key-dot"></div>
+              </div>
+            </div>
+            <div class="lock-glow"></div>
+          </div>
+
+          <!-- Data Blocks -->
+          <div class="data-block block-1">
+            <div class="block-face block-front"></div>
+            <div class="block-face block-back"></div>
+            <div class="block-face block-left"></div>
+            <div class="block-face block-right"></div>
+            <div class="block-face block-top"></div>
+            <div class="block-face block-bottom"></div>
+            <div class="block-icon"><i class="fas fa-database"></i></div>
+          </div>
+          <div class="data-block block-2">
+            <div class="block-face block-front"></div>
+            <div class="block-face block-back"></div>
+            <div class="block-face block-left"></div>
+            <div class="block-face block-right"></div>
+            <div class="block-face block-top"></div>
+            <div class="block-face block-bottom"></div>
+            <div class="block-icon"><i class="fas fa-code"></i></div>
+          </div>
+          <div class="data-block block-3">
+            <div class="block-face block-front"></div>
+            <div class="block-face block-back"></div>
+            <div class="block-face block-left"></div>
+            <div class="block-face block-right"></div>
+            <div class="block-face block-top"></div>
+            <div class="block-face block-bottom"></div>
+            <div class="block-icon"><i class="fas fa-fire"></i></div>
+          </div>
+
+          <!-- Secure Layers -->
+          <div class="layer layer-1"></div>
+          <div class="layer layer-2"></div>
+          <div class="layer layer-3"></div>
+
+          <!-- Connection Lines -->
+          <svg class="connection-lines" viewBox="0 0 400 400">
+            <line class="conn-line" x1="200" y1="200" x2="80" y2="100" />
+            <line class="conn-line" x1="200" y1="200" x2="320" y2="100" />
+            <line class="conn-line" x1="200" y1="200" x2="80" y2="300" />
+            <line class="conn-line" x1="200" y1="200" x2="320" y2="300" />
+            <circle class="conn-node" cx="80" cy="100" r="4" />
+            <circle class="conn-node" cx="320" cy="100" r="4" />
+            <circle class="conn-node" cx="80" cy="300" r="4" />
+            <circle class="conn-node" cx="320" cy="300" r="4" />
+            <circle class="conn-center" cx="200" cy="200" r="8" />
+          </svg>
+
+          <!-- Floating Icons -->
+          <div class="float-icon icon-1"><i class="fas fa-lock"></i></div>
+          <div class="float-icon icon-2"><i class="fas fa-user-shield"></i></div>
+          <div class="float-icon icon-3"><i class="fas fa-fingerprint"></i></div>
+          <div class="float-icon icon-4"><i class="fas fa-virus-slash"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Card Section -->
+  <section class="info-section">
+    <div class="info-card">
+      <div class="info-icon">
+        <i class="fas fa-shield-virus"></i>
+      </div>
+      <div class="info-content">
+        <h3>Advanced Threat Protection</h3>
+        <p>Our AI-powered system detects and blocks cyber attacks in real-time,
+          protecting your systems from malware, phishing, and emerging threats.
+          Stay one step ahead of cyber criminals with comprehensive security.</p>
+        <a href="detect.html" class="learn-more">
+          Learn more <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us / Features Section -->
+  <section class="features-section">
+    <div class="features-container">
+      <div class="features-header">
+        <div class="features-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h2>Why Choose CyberSecure</h2>
+        <p>Powerful features designed to keep you safe in the digital world</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3>AI-Powered Detection</h3>
+          <p>Our advanced machine learning algorithms continuously analyze patterns to detect even the most
+            sophisticated scams in real-time.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Lightning Fast</h3>
+          <p>Get instant results with our optimized detection engine. No waiting - just immediate protection.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-user-secret"></i>
+          </div>
+          <h3>Privacy First</h3>
+          <p>Your data stays yours. We never store your personal information or share your scan history.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h3>Global Coverage</h3>
+          <p>Our threat database is updated constantly with threats from around the world.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Easy to Use</h3>
+          <p>Simple, intuitive interface that anyone can use. No technical expertise required.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h3>24/7 Support</h3>
+          <p>Our security experts are available around the clock to help you with any questions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .features-section {
+      padding: 80px 40px 60px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      z-index: 10;
+    }
+
+    .features-container {
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .features-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .features-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(139, 92, 246, 0.2));
+      border: 2px solid var(--primary-cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      color: var(--primary-cyan);
+      margin: 0 auto 20px;
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+    }
+
+    .features-header h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--text-primary);
+    }
+
+    .features-header p {
+      color: var(--text-secondary);
+      font-size: 18px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .feature-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary-cyan), var(--primary-purple), transparent);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 40px rgba(0, 245, 255, 0.15);
+      border-color: var(--primary-cyan);
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(139, 92, 246, 0.2));
+      border: 2px solid var(--primary-cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--primary-cyan);
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 992px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .features-section {
+        padding: 60px 20px 40px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-header h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+
+</body>
+
+</html>

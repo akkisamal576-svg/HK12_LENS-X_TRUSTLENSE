@@ -1,0 +1,338 @@
+warness.html</path>
+<content me update awarness.html with proper navbar and styling.>
+  <!DOCTYPE html>
+  <html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trustlens - Awareness</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+
+  <body>
+    <!-- Floating Background Elements -->
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+    </div>
+
+    <!-- Light Particles -->
+    <div class="particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+
+        <div class="logo">
+          <i class="fas fa-shield-halved"></i>
+          <span>Trustlens</span>
+        </div>
+
+        <ul class="nav-menu">
+          <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+          <li><a href="{{ url_for('detect') }}">Detect</a></li>
+          <li><a href="{{ url_for('analyze') }}">Analyze</a></li>
+          <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+          <li><a href="{{ url_for('about') }}">About</a></li>
+          <li class="nav-dropdown">
+            <a href="#" class="nav-dropbtn"><i class="fas fa-user-circle"></i> Account</a>
+            <div class="nav-dropdown-content">
+              <a href="{{ url_for('register') }}"><i class="fas fa-user-plus"></i> Register</a>
+              <a href="{{ url_for('login') }}"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+          </li>
+        </ul>
+
+      </div>
+    </nav>
+
+    <!-- Awareness Section -->
+    <section class="awareness-section">
+      <div class="awareness-container">
+        <div class="awareness-card">
+          <div class="awareness-header">
+            <div class="awareness-icon">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h1>Cyber Awareness</h1>
+            <p>Stay safe online by following these important security guidelines</p>
+          </div>
+
+          <div class="awareness-tips">
+            <div class="tip-card">
+              <div class="tip-icon">
+                <i class="fas fa-key"></i>
+              </div>
+              <h3>Never Share OTP</h3>
+              <p>
+                One-Time Passwords (OTPs) are personal verification codes.
+                Legitimate companies will NEVER ask for your OTP.
+                If someone asks for your OTP, it's definitely a scam.
+              </p>
+            </div>
+
+            <div class="tip-card">
+              <div class="tip-icon">
+                <i class="fas fa-link"></i>
+              </div>
+              <h3>Avoid Unknown Links</h3>
+              <p>
+                Don't click on suspicious links received via email, SMS, or social media.
+                Always verify the URL before clicking. Scammers often use fake websites
+                that look exactly like legitimate ones.
+              </p>
+            </div>
+
+            <div class="tip-card">
+              <div class="tip-icon">
+                <i class="fas fa-briefcase"></i>
+              </div>
+              <h3>Beware of Fake Job Offers</h3>
+              <p>
+                Job scams are increasingly common. Be wary of offers that promise
+                high salaries for little work, ask for money upfront, or request
+                personal information immediately.
+              </p>
+            </div>
+
+            <div class="tip-card">
+              <div class="tip-icon">
+                <i class="fas fa-user-check"></i>
+              </div>
+              <h3>Verify Sender Identity</h3>
+              <p>
+                Always verify the identity of the sender before responding to any
+                message. Scammers often impersonate banks, government officials,
+                or trusted companies.
+              </p>
+            </div>
+
+            <div class="tip-card">
+              <div class="tip-icon">
+                <i class="fas fa-credit-card"></i>
+              </div>
+              <h3>Protect Financial Information</h3>
+              <p>
+                Never share your bank details, credit card numbers, or financial
+                information with unknown parties. Use official banking apps and
+                websites for all transactions.
+              </p>
+            </div>
+
+            <div class="tip-card">
+              <div class="tip-icon">
+                <i class="fas fa-mobile-alt"></i>
+              </div>
+              <h3>Secure Your Devices</h3>
+              <p>
+                Keep your devices updated with the latest security patches.
+                Use strong passwords and enable two-factor authentication
+                wherever possible.
+              </p>
+            </div>
+          </div>
+
+          <div class="awareness-cta">
+            <p>Want to check if a message or URL is safe?</p>
+            <a href="{{ url_for('detect') }}" class="btn-check">
+              <i class="fas fa-search"></i>
+              <span>Check Now</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .awareness-section {
+        min-height: 100vh;
+        padding: 120px 40px 60px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        position: relative;
+        z-index: 10;
+      }
+
+      .awareness-container {
+        max-width: 1000px;
+        width: 100%;
+      }
+
+      .awareness-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+        animation: cardSlideUp 1s ease-out both;
+      }
+
+      .awareness-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--primary-cyan), var(--primary-purple), transparent);
+      }
+
+      .awareness-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .awareness-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(139, 92, 246, 0.2));
+        border: 2px solid var(--primary-cyan);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        color: var(--primary-cyan);
+        margin: 0 auto 20px;
+        box-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+      }
+
+      .awareness-header h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--text-primary);
+      }
+
+      .awareness-header p {
+        color: var(--text-secondary);
+        font-size: 16px;
+      }
+
+      .awareness-tips {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        margin-bottom: 40px;
+      }
+
+      .tip-card {
+        background: rgba(10, 10, 26, 0.6);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 25px;
+        transition: all 0.3s ease;
+      }
+
+      .tip-card:hover {
+        border-color: var(--primary-cyan);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 245, 255, 0.2);
+      }
+
+      .tip-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(139, 92, 246, 0.2));
+        border: 1px solid var(--primary-cyan);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: var(--primary-cyan);
+        margin-bottom: 15px;
+      }
+
+      .tip-card h3 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--text-primary);
+      }
+
+      .tip-card p {
+        color: var(--text-secondary);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .awareness-cta {
+        text-align: center;
+        padding: 30px;
+        background: rgba(0, 245, 255, 0.1);
+        border: 1px solid rgba(0, 245, 255, 0.3);
+        border-radius: 16px;
+      }
+
+      .awareness-cta p {
+        color: var(--text-secondary);
+        font-size: 16px;
+        margin-bottom: 20px;
+      }
+
+      .btn-check {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 32px;
+        background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+        color: white;
+        text-decoration: none;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+      }
+
+      .btn-check:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 40px rgba(0, 245, 255, 0.5);
+      }
+
+      @media (max-width: 768px) {
+        .awareness-section {
+          padding: 100px 20px 40px;
+        }
+
+        .awareness-card {
+          padding: 25px;
+        }
+
+        .awareness-tips {
+          grid-template-columns: 1fr;
+        }
+
+        .awareness-header h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </body>
+
+  </html>

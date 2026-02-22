@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trustlens - How It Works</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Floating Background Elements -->
+  <div class="floating-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+    <div class="shape shape-5"></div>
+  </div>
+
+  <!-- Light Particles -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+
+      <div class="logo">
+        <i class="fas fa-shield-halved"></i>
+        <span>Trustlens</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+        <li><a href="{{ url_for('detect') }}">Detect</a></li>
+        <li><a href="{{ url_for('analyze') }}">Analyze</a></li>
+        <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li class="nav-dropdown">
+          <a href="#" class="nav-dropbtn"><i class="fas fa-user-circle"></i> Account</a>
+          <div class="nav-dropdown-content">
+            <a href="{{ url_for('register') }}"><i class="fas fa-user-plus"></i> Register</a>
+            <a href="{{ url_for('login') }}"><i class="fas fa-sign-in-alt"></i> Login</a>
+          </div>
+        </li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <!-- How It Works Section -->
+  <section class="howitworks-section">
+    <div class="howitworks-container">
+      <div class="howitworks-card">
+        <div class="howitworks-header">
+          <div class="howitworks-icon">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <h1>How It Works</h1>
+          <p>Our advanced AI system analyzes content in real-time to detect potential threats</p>
+        </div>
+
+        <div class="process-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Input Analysis</h3>
+              <p>
+                User enters a message, URL, or text content into our detection system.
+                The input is securely transmitted to our AI-powered analysis engine.
+              </p>
+            </div>
+            <div class="step-icon">
+              <i class="fas fa-keyboard"></i>
+            </div>
+          </div>
+
+          <div class="step-connector">
+            <i class="fas fa-chevron-down"></i>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>AI Processing</h3>
+              <p>
+                Our machine learning algorithms analyze the input against thousands
+                of known scam patterns, suspicious keywords, and behavioral indicators.
+              </p>
+            </div>
+            <div class="step-icon">
+              <i class="fas fa-brain"></i>
+            </div>
+          </div>
+
+          <div class="step-connector">
+            <i class="fas fa-chevron-down"></i>
+          </div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Risk Assessment</h3>
+              <p>
+                The system calculates a risk score based on multiple factors including
+                URL structure, message content, and historical scam data.
+              </p>
+            </div>
+            <div class="step-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+          </div>
+
+          <div class="step-connector">
+            <i class="fas fa-chevron-down"></i>
+          </div>
+
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Result Generation</h3>
+              <p>
+                You receive an instant result showing whether the content is safe
+                or potentially dangerous, along with a confidence score.
+              </p>
+            </div>
+            <div class="step-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="howitworks-features">
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Fast Analysis</h3>
+            <p>Get results in milliseconds</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="fas faAccuracy"></i>
+            </div>
+            <h3>High Accuracy</h3>
+            <p>98%+ detection rate</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Secure</h3>
+            <p>Your data stays private</p>
+          </div>
+        </div>
+
+        <div class="howitworks-cta">
+          <p>Ready to try our scam detection?</p>
+          <a href="{{ url_for('detect') }}" class="btn-try-now">
+            <i class="fas fa-search"></i>
+            <span>Try Now</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    :root {
+      --primary-cyan: #00f5ff;
+      --primary-purple: #8b5cf6;
+      --dark-bg: #0a0a1a;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-primary: #ffffff;
+      --text-secondary: #94a3b8;
+    }
+
+    .howitworks-section {
+      min-height: 100vh;
+      padding: 120px 40px 60px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      z-index: 10;
+    }
+
+    .howitworks-container {
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .howitworks-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      animation: cardSlideUp 1s ease-out both;
+    }
+
+    .howitworks-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary-cyan), var(--primary-purple), transparent);
+    }
+
+    .howitworks-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .howitworks-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(139, 92, 246, 0.2));
+      border: 2px solid var(--primary-cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      color: var(--primary-cyan);
+      margin: 0 auto 20px;
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+    }
+
+    .howitworks-header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .howitworks-header p {
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 50px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      background: rgba(10, 10, 26, 0.6);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 25px;
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .step:hover {
+      border-color: var(--primary-cyan);
+      box-shadow: 0 5px 20px rgba(0, 245, 255, 0.2);
+    }
+
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .step-content {
+      flex: 1;
+    }
+
+    .step-content h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--primary-cyan);
+    }
+
+    .step-content p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .step-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(0, 245, 255, 0.1);
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--primary-cyan);
+    }
+
+    .step-connector {
+      color: var(--primary-cyan);
+      font-size: 24px;
+      padding: 10px 0;
+      opacity: 0.6;
+    }
+
+    .howitworks-features {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .feature-box {
+      text-align: center;
+      padding: 25px;
+      background: rgba(10, 10, 26, 0.6);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      flex: 1;
+      max-width: 200px;
+      transition: all 0.3s ease;
+    }
+
+    .feature-box:hover {
+      border-color: var(--primary-cyan);
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(139, 92, 246, 0.2));
+      border: 1px solid var(--primary-cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--primary-cyan);
+      margin: 0 auto 15px;
+    }
+
+    .feature-box h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-primary);
+    }
+
+    .feature-box p {
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .howitworks-cta {
+      text-align: center;
+      padding: 30px;
+      background: rgba(0, 245, 255, 0.1);
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      border-radius: 16px;
+    }
+
+    .howitworks-cta p {
+      color: var(--text-secondary);
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .btn-try-now {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+    }
+
+    .btn-try-now:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(0, 245, 255, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .howitworks-section {
+        padding: 100px 20px 40px;
+      }
+
+      .howitworks-card {
+        padding: 25px;
+      }
+
+      .step {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .step-icon {
+        display: none;
+      }
+
+      .howitworks-features {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .feature-box {
+        max-width: 100%;
+      }
+
+      .howitworks-header h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</body>
+
+</html>

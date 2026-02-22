@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History - Trustlens</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+        }
+
+        .review-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 30px 40px;
+        }
+
+        .review-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .review-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            color: #06b6d4;
+            margin-bottom: 10px;
+        }
+
+        .review-header p {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            background: transparent;
+            color: #94a3b8;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #06b6d4;
+            color: white;
+            border-color: #06b6d4;
+        }
+
+        .history-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .history-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .history-card:hover {
+            transform: translateX(5px);
+            border-color: #06b6d4;
+        }
+
+        .history-card.scam {
+            border-left: 4px solid #ef4444;
+        }
+
+        .history-card.safe {
+            border-left: 4px solid #22c55e;
+        }
+
+        .history-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .history-card.scam .history-icon {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .history-card.safe .history-icon {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+
+        .history-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .history-content h3 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-content p {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .history-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: rgba(6, 182, 212, 0.1);
+            color: #06b6d4;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background: #06b6d4;
+            color: white;
+        }
+
+        .action-btn.delete:hover {
+            background: #ef4444;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: #334155;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #64748b;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        .clear-btn {
+            padding: 12px 30px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .clear-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .confidence-bar {
+            width: 100px;
+            height: 6px;
+            background: #334155;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: #06b6d4;
+            border-radius: 3px;
+        }
+
+        .history-card.scam .confidence-fill {
+            background: #ef4444;
+        }
+
+        .history-card.safe .confidence-fill {
+            background: #22c55e;
+        }
+
+        @media (max-width: 768px) {
+            .review-container {
+                padding: 100px 15px 30px;
+            }
+
+            .history-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .history-actions {
+                width: 100%;
+                justify-content: flex-end;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <div class="logo">
+                <i class="fas fa-shield-halved"></i>
+                <span>Trustlens</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+                <li><a href="{{ url_for('detect') }}">Detect</a></li>
+                <li><a href="{{ url_for('analyze') }}">Analyze</a></li>
+                <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="nav-dropbtn"><i class="fas fa-user-circle"></i> Account</a>
+                    <div class="nav-dropdown-content">
+                        <a href="{{ url_for('register') }}"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="{{ url_for('login') }}"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </div>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+
+    <!-- Filters -->
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="scam">Scams</button>
+        <button class="filter-btn" data-filter="safe">Safe</button>
+    </div>
+
+    <!-- History List -->
+    <div class="history-grid" id="historyList">
+        <!-- History items will be loaded here -->
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+        <i class="fas fa-inbox"></i>
+        <h3>No scans yet</h3>
+        <p>Start scanning messages and images to see your history here.</p>
+        <a href="{{ url_for('detect') }}" class="btn btn-primary">Start Scanning</a>
+    </div>
+
+    <!-- Clear All Button -->
+    <div style="text-align: center; margin-top: 30px;">
+        <button class="clear-btn" id="clearAllBtn" onclick="clearAllHistory()" style="display: none;">
+            <i class="fas fa-trash"></i> Clear All History
+        </button>
+    </div>
+    </div>
+
+    <script>
+        let currentFilter = 'all';
+
+        // Load history from localStorage
+        function loadHistory() {
+            const scanHistory = JSON.parse(localStorage.getItem('scanHistory') || '[]');
+            const historyList = document.getElementById('historyList');
+            const emptyState = document.getElementById('emptyState');
+            const clearAllBtn = document.getElementById('clearAllBtn');
+
+            // Apply filter
+            let filteredHistory = scanHistory;
+            if (currentFilter !== 'all') {
+                filteredHistory = scanHistory.filter(s =>
+                    currentFilter === 'scam' ? s.is_scam : !s.is_scam
+                );
+            }
+
+            if (filteredHistory.length === 0) {
+                historyList.innerHTML = '';
+                emptyState.style.display = 'block';
+                clearAllBtn.style.display = scanHistory.length > 0 ? 'inline-block' : 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            clearAllBtn.style.display = scanHistory.length > 0 ? 'inline-block' : 'none';
+
+            let html = '';
+            filteredHistory.reverse().forEach((scan, index) => {
+                const originalIndex = scanHistory.length - 1 - index;
+                const icon = scan.is_scam ? 'fa-exclamation-triangle' : 'fa-check-circle';
+                const resultText = scan.is_scam ? 'Scam Detected' : 'Safe';
+                const preview = scan.text ? scan.text.substring(0, 50) : (scan.type === 'image' ? 'Image Analysis' : 'Text Scan');
+                const confidence = Math.round((scan.confidence || 0) * 100);
+
+                html += `
+                <div class="history-card ${scan.is_scam ? 'scam' : 'safe'}">
+                    <div class="history-icon">
+                        <i class="fas ${icon}"></i>
+                    </div>
+                    <div class="history-content">
+                        <h3>${preview}</h3>
+                        <p>${scan.explanation || resultText}</p>
+                        <div class="history-meta">
+                            <span><i class="fas fa-clock"></i> ${scan.time || 'Just now'}</span>
+                            <span><i class="fas fa-bullseye"></i> ${confidence}% Confidence</span>
+                            <span><i class="fas fa-tag"></i> ${scan.type || 'text'}</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: ${confidence}%"></div>
+                        </div>
+                    </div>
+                    <div class="history-actions">
+                        <button class="action-btn" onclick="viewDetails(${originalIndex})" title="View Details">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn delete" onclick="deleteScan(${originalIndex})" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            });
+
+            historyList.innerHTML = html;
+        }
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                loadHistory();
+            });
+        });
+
+        // View scan details
+        function viewDetails(index) {
+            const scanHistory = JSON.parse(localStorage.getItem('scanHistory') || '[]');
+            const scan = scanHistory[index];
+            if (scan) {
+                sessionStorage.setItem('detectionResult', JSON.stringify(scan));
+                window.location.href = '/explanation';
+            }
+        }
+
+        // Delete single scan
+        function deleteScan(index) {
+            const scanHistory = JSON.parse(localStorage.getItem('scanHistory') || '[]');
+            scanHistory.splice(index, 1);
+            localStorage.setItem('scanHistory', JSON.stringify(scanHistory));
+            loadHistory();
+        }
+
+        // Clear all history
+        function clearAllHistory() {
+            if (confirm('Are you sure you want to clear all scan history?')) {
+                localStorage.removeItem('scanHistory');
+                loadHistory();
+            }
+        }
+
+        // Load history on page load
+        loadHistory();
+    </script>
+
+</body>
+
+</html>

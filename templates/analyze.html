@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trustlens - Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+    </div>
+
+    <!-- Light Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <div class="logo">
+                <i class="fas fa-shield-halved"></i>
+                <span>Trustlens</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+                <li><a href="{{ url_for('detect') }}">Detect</a></li>
+                <li><a href="{{ url_for('analyze') }}">Analyze</a></li>
+                <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li class="nav-dropdown" id="accountDropdown">
+                    <!-- Will be updated by JavaScript based on login status -->
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-shield-halved"></i>
+                <h2>Welcome Back</h2>
+                <p>Login to access analysis features</p>
+            </div>
+            <form id="modalLoginForm">
+                <div class="form-group">
+                    <label for="modalEmail">Email</label>
+                    <input type="email" id="modalEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="modalPassword">Password</label>
+                    <input type="password" id="modalPassword" placeholder="Enter your password" required>
+                </div>
+                <div id="modalError" class="error-message"></div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div class="modal-footer">
+                    <p>Don't have an account? <a href="{{ url_for('register') }}">Register</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Analysis Results Section -->
+    <section class="analyze-section">
+        <div class="analyze-container">
+            <div class="analyze-header">
+                <div class="analyze-icon">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+                <h1>Analysis Results</h1>
+                <p>View your recent scam detection analyses and results</p>
+            </div>
+
+            <!-- New Analysis Form -->
+            <div class="new-analysis-card">
+                <h2><i class="fas fa-plus-circle"></i> New Analysis</h2>
+                <form id="newAnalysisForm" class="analysis-form">
+                    <div class="analysis-input-group">
+                        <input type="text" id="analyzeInput" placeholder="Enter message or URL to analyze..." required>
+                        <button type="submit" class="btn-analyze">
+                            <i class="fas fa-search"></i>
+                            Analyze
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Display -->
+            <div id="resultsContainer" class="results-container" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <div class="result-type">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Text Analysis</span>
+                        </div>
+                        <div class="result-time">Just now</div>
+                    </div>
+                    <div class="result-content">
+                        <div class="user-input">
+                            <label>You searched:</label>
+                            <p id="userSearchedText"></p>
+                        </div>
+                        <div class="result-output" id="resultOutput">
+                            <!-- Result will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Analyses History -->
+            <div class="history-section">
+                <h2><i class="fas fa-history"></i> Recent Analyses</h2>
+
+                <div class="history-list" id="historyList">
+                    <!-- Sample history items - in real app these would come from database -->
+                    <div class="history-item">
+                        <div class="history-icon safe">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="history-content">
+                            <h3>Text Message Analysis</h3>
+                            <p class="history-input">"Your account has been verified. Click here to claim your prize..."
+                            </p>
+                            <div class="history-result safe">
+                                <span class="result-badge danger">⚠️ Scam Detected</span>
+                                <span class="confidence">98% confidence</span>
+                            </div>
+                        </div>
+                        <div class="history-time">2 hours ago</div>
+                    </div>
+
+                    <div class="history-item">
+                        <div class="history-icon danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="history-content">
+                            <h3>URL Analysis</h3>
+                            <p class="history-input">https://secure-bank-login-verify.com/auth</p>
+                            <div class="history-result danger">
+                                <span class="result-badge danger">⚠️ Malicious URL</span>
+                                <span class="confidence">99% confidence</span>
+                            </div>
+                        </div>
+                        <div class="history-time">5 hours ago</div>
+                    </div>
+
+                    <div class="history-item">
+                        <div class="history-icon safe">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="history-content">
+                            <h3>Image Analysis</h3>
+                            <p class="history-input">Screenshot_2024_01_15.png</p>
+                            <div class="history-result safe">
+                                <span class="result-badge safe">✓ No Threat Detected</span>
+                                <span class="confidence">95% confidence</span>
+                            </div>
+                        </div>
+                        <div class="history-time">Yesterday</div>
+                    </div>
+
+                    <div class="history-item">
+                        <div class="history-icon danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="history-content">
+                            <h3>Text Message Analysis</h3>
+                            <p class="history-input">"URGENT: Your package is waiting. Pay $5.99 shipping fee to
+                                receive..."</p>
+                            <div class="history-result danger">
+                                <span class="result-badge danger">⚠️ Scam Detected</span>
+                                <span class="confidence">97% confidence</span>
+                            </div>
+                        </div>
+                        <div class="history-time">Yesterday</div>
+                    </div>
+                </div>
+
+                <div class="no-history" id="noHistory" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <p>No analysis history yet. Start by analyzing your first content!</p>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <h2><i class="fas fa-chart-bar"></i> Your Analysis Stats</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Total Analyses</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Threats Detected</div>
+                    </div>
+                    <div class="stat-card safe">
+                        <div class="stat-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">Safe Content</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .analyze-section {
+            min-height: 100vh;
+            padding: 120px 40px 60px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            z-index: 10;
+        }
+
+        .analyze-container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .analyze-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .analyze-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(139, 92, 246, 0.2));
+            border: 2px solid var(--primary-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: var(--primary-cyan);
+            margin: 0 auto 20px;
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+        }
+
+        .analyze-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .analyze-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* New Analysis Card */
+        .new-analysis-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .new-analysis-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-cyan), var(--primary-purple), transparent);
+        }
+
+        .new-analysis-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            color: var(--primary-cyan);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .analysis-input-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .analysis-input-group input {
+            flex: 1;
+            padding: 15px 20px;
+            background: rgba(10, 10, 26, 0.8);
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .analysis-input-group input:focus {
+            outline: none;
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+        }
+
+        .analysis-input-group input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .btn-analyze {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+        }
+
+        .btn-analyze:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+        }
+
+        /* Results Container */
+        .results-container {
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-cyan), var(--primary-purple), transparent);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .result-type {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-cyan);
+            font-weight: 600;
+        }
+
+        .result-time {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .user-input {
+            margin-bottom: 20px;
+        }
+
+        .user-input label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .user-input p {
+            background: rgba(10, 10, 26, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.6;
+            border-left: 3px solid var(--primary-cyan);
+        }
+
+        .result-output {
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .result-output.safe {
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+        }
+
+        .result-output.danger {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .result-status {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .result-status i {
+            font-size: 32px;
+        }
+
+        .result-status.safe i {
+            color: var(--primary-cyan);
+        }
+
+        .result-status.danger i {
+            color: #ef4444;
+        }
+
+        .result-status span {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .result-status.safe span {
+            color: var(--primary-cyan);
+        }
+
+        .result-status.danger span {
+            color: #ef4444;
+        }
+
+        .confidence-score {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* History Section */
+        .history-section {
+            margin-bottom: 40px;
+        }
+
+        .history-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            border-color: var(--primary-cyan);
+            transform: translateX(5px);
+        }
+
+        .history-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .history-icon.safe {
+            background: rgba(0, 245, 255, 0.2);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            color: var(--primary-cyan);
+        }
+
+        .history-icon.danger {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .history-content {
+            flex: 1;
+        }
+
+        .history-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .history-input {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .history-result {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .result-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .result-badge.safe {
+            background: rgba(0, 245, 255, 0.2);
+            color: var(--primary-cyan);
+        }
+
+        .result-badge.danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .confidence {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .history-time {
+            color: var(--text-secondary);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .no-history {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+
+        .no-history i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* Stats Section */
+        .stats-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-cyan);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 245, 255, 0.2);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--primary-cyan);
+            margin: 0 auto 15px;
+        }
+
+        .stat-card.danger .stat-icon {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .stat-card.safe .stat-icon {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-card.danger .stat-number {
+            color: #ef4444;
+        }
+
+        .stat-card.safe .stat-number {
+            color: #22c55e;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .analyze-section {
+                padding: 100px 20px 40px;
+            }
+
+            .analysis-input-group {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .history-item {
+                flex-direction: column;
+            }
+
+            .history-time {
+                margin-top: 10px;
+            }
+        }
+
+        /* Login Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #06b6d4;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-header i {
+            font-size: 48px;
+            color: #06b6d4;
+            margin-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .modal-header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(10, 10, 26, 0.8);
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #06b6d4;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .modal-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .modal-footer p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .modal-footer a {
+            color: #06b6d4;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .modal-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+    </style>
+
+    <script>
+        // Check login status on page load
+        async function checkLoginStatus() {
+            try {
+                const response = await fetch('/api/check-login');
+                const data = await response.json();
+                updateNavbar(data.logged_in, data.user);
+            } catch (error) {
+                console.error('Error checking login status:', error);
+            }
+        }
+
+        // Update navbar based on login status
+        function updateNavbar(loggedIn, user) {
+            const dropdown = document.getElementById('accountDropdown');
+            if (loggedIn && user) {
+                dropdown.innerHTML = `
+                    <a href="#" class="nav-dropbtn"><i class="fas fa-user-circle"></i> ${user.username}</a>
+                    <div class="nav-dropdown-content">
+                        <a href="{{ url_for('dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                `;
+            } else {
+                dropdown.innerHTML = `
+                    <a href="#" class="nav-dropbtn"><i class="fas fa-user-circle"></i> Account</a>
+                    <div class="nav-dropdown-content">
+                        <a href="{{ url_for('register') }}"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="{{ url_for('login') }}"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </div>
+                `;
+            }
+        }
+
+        // Check if user is logged in before analyzing
+        async function checkLoginAndAnalyze() {
+            try {
+                const response = await fetch('/api/check-login');
+                const data = await response.json();
+
+                if (!data.logged_in) {
+                    // Show login modal
+                    document.getElementById('loginModal').style.display = 'flex';
+                    return false;
+                }
+                return true;
+            } catch (error) {
+                console.error('Error:', error);
+                return false;
+            }
+        }
+
+        // Show login modal
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        // Close login modal
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('modalError').textContent = '';
+        }
+
+        // Handle modal login form submission
+        document.getElementById('modalLoginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('modalEmail').value;
+            const password = document.getElementById('modalPassword').value;
+            const errorDiv = document.getElementById('modalError');
+            const submitBtn = this.querySelector('button[type="submit"]');
+
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+            submitBtn.disabled = true;
+
+            try {
+                const formData = new FormData();
+                formData.append('email', email);
+                formData.append('password', password);
+
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Close modal and reload page to update navbar
+                    closeLoginModal();
+                    window.location.reload();
+                } else {
+                    errorDiv.textContent = data.message || 'Login failed';
+                    submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+                    submitBtn.disabled = false;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function (event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target == modal) {
+                closeLoginModal();
+            }
+        }
+
+        // Handle new analysis form submission
+        document.getElementById('newAnalysisForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            // No login required - allow anonymous analysis
+            const inputText = document.getElementById('analyzeInput').value;
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/detect', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ text: inputText })
+                });
+
+                const data = await response.json();
+
+                // Store result in sessionStorage and redirect to explanation page
+                sessionStorage.setItem('detectionResult', JSON.stringify(data));
+                window.location.href = '/explanation';
+
+            } catch (error) {
+                console.error('Error:', error);
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                alert('Error connecting to server. Please make sure the backend server is running.');
+            }
+        });
+
+        // Initialize on page load
+        checkLoginStatus();
+    </script>
+</body>
+
+</html>
